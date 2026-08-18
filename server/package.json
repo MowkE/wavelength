@@ -1,7 +1,7 @@
 {
-  "name": "listen-along-server",
+  "name": "wavelength-relay",
   "version": "1.0.0",
-  "description": "Tiny WebSocket relay for the Listen Along (YouTube Music) Chrome extension",
+  "description": "Tiny WebSocket relay for the Wavelength (YouTube Music) Chrome extension",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

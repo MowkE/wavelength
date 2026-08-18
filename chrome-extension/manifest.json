@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Listen Along for YouTube Music",
+  "name": "Wavelength for YouTube Music",
   "version": "1.0.0",
-  "description": "Listen to YouTube Music in sync with your friends. Play, pause, seek and skip together.",
+  "description": "Get on the same wavelength: listen to YouTube Music in sync with your friends. Play, pause, seek and skip together.",
   "permissions": [
     "storage",
     "alarms",
@@ -15,7 +15,7 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "Listen Along",
+    "default_title": "Wavelength",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

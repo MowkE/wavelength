@@ -1,4 +1,4 @@
-// Listen Along — background service worker
+// Wavelength — background service worker
 // ---------------------------------------------------------------
 // Owns the WebSocket connection to the relay server so it survives
 // YouTube Music page reloads. Relays player state between the server
@@ -289,7 +289,7 @@ function onServerMessage(msg) {
 }
 
 // ---------- invite links ----------
-// https://music.youtube.com/?la=ABC123 — opened by a friend who has the extension.
+// https://music.youtube.com/?wave=ABC123 — opened by a friend who has the extension.
 let pendingJoin = null;
 
 async function joinFromLink(rawRoom, tabId) {
@@ -309,7 +309,7 @@ async function joinFromLink(rawRoom, tabId) {
 }
 
 function inviteCodeFromUrl(url) {
-  try { return new URL(url).searchParams.get('la'); } catch { return null; }
+  try { return new URL(url).searchParams.get('wave'); } catch { return null; }
 }
 
 // ---------- messages from popup & content script ----------
@@ -346,7 +346,7 @@ async function handleMessage(msg, sender) {
       S.name = String(msg.name || S.name || '').trim().slice(0, 24) || 'Guest';
       await chrome.storage.sync.set({ name: S.name });
       const room = msg.type === 'join' ? String(msg.room || '').toUpperCase().replace(/[^A-Z0-9]/g, '') : null;
-      if (msg.type === 'join' && !room) return { ok: false, error: 'Enter a room code first.' };
+      if (msg.type === 'join' && !room) return { ok: false, error: 'Enter a frequency first.' };
       // Leave whatever we're in, then create/join on the (re)opened socket.
       if (S.room) { wsSend({ type: 'leave' }); }
       S.room = null; S.me = null; S.members = []; S.leader = null; setState(null);

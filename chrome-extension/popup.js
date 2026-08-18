@@ -1,4 +1,4 @@
-// Listen Along — popup
+// Wavelength — popup
 const $ = (s) => document.querySelector(s);
 let summary = null;
 let hasPlayerTab = false;
@@ -32,7 +32,7 @@ function render() {
     const busy = summary.status === 'connecting';
     $('#create').disabled = busy;
     $('#join').disabled = busy;
-    $('#create').textContent = busy ? 'Connecting…' : 'Create a room';
+    $('#create').textContent = busy ? 'Connecting…' : 'Start a wavelength';
     return;
   }
 
@@ -58,7 +58,7 @@ function render() {
   const members = summary.members || [];
   $('#member-count').textContent = String(members.length);
   if (!members.length) {
-    const li = document.createElement('li'); li.className = 'empty'; li.textContent = 'Just you so far — share the code!';
+    const li = document.createElement('li'); li.className = 'empty'; li.textContent = 'Just you so far — share the frequency!';
     list.appendChild(li);
   }
   for (const m of members) {
@@ -123,7 +123,7 @@ $('#save-server').addEventListener('click', async () => {
 
 // ----- room actions -----
 $('#copy-code').addEventListener('click', () => copy(summary?.room || '', $('#copy-code')));
-$('#copy-link').addEventListener('click', () => copy(`https://music.youtube.com/?la=${summary?.room || ''}`, $('#copy-link'), 'Link copied!'));
+$('#copy-link').addEventListener('click', () => copy(`https://music.youtube.com/?wave=${summary?.room || ''}`, $('#copy-link'), 'Link copied!'));
 $('#open-ytm').addEventListener('click', () => send({ type: 'open-ytm' }));
 $('#leave').addEventListener('click', async () => { await send({ type: 'leave' }); refresh(); });
 

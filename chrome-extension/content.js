@@ -1,4 +1,4 @@
-// Listen Along — content script for music.youtube.com
+// Wavelength — content script for music.youtube.com
 // ---------------------------------------------------------------
 // Watches the YouTube Music <video> element and:
 //   • broadcasts a snapshot {videoId, position, playing, ...} when YOU do something
@@ -113,7 +113,7 @@
     if (!inRoom) { pill.hidden = true; return; }
     if (resumeArmed) { showResumePrompt(); return; }
     const n = members.length;
-    pill.textContent = n <= 1 ? '🎧 Waiting for friends…' : `🎧 ${n} listening together`;
+    pill.textContent = n <= 1 ? '🎧 Waiting for friends to tune in…' : `🎧 ${n} on your wavelength`;
     pill.hidden = false;
   }
   function toast(text, ms = 3500) {
@@ -131,7 +131,7 @@
     pill.hidden = false;
     pill.classList.add('la-action');
     pill.classList.remove('la-toast');
-    pill.textContent = '▶ Click here to resume listening with friends';
+    pill.textContent = '▶ Click here to get back on the wavelength';
     document.addEventListener('click', tryResume, { capture: true, once: true });
     document.addEventListener('keydown', tryResume, { capture: true, once: true });
   }
@@ -387,7 +387,7 @@
       case 'sync':
         inRoom = true;
         me = msg.me ?? me; leader = msg.leader ?? leader; members = msg.members || members;
-        if (msg.reason === 'join') { ready = false; toast('🎧 You’re listening along!'); }
+        if (msg.reason === 'join') { ready = false; toast('🎧 Tuned in — you’re on the wavelength!'); }
         applySync(msg);
         if (msg.reason === 'join') pillBase();
         break;
@@ -407,13 +407,13 @@
 
   // ----- boot -----
   async function hello() {
-    // Invite links look like https://music.youtube.com/?la=ABC123
+    // Invite links look like https://music.youtube.com/?wave=ABC123
     let inviteCode = null;
     try {
       const u = new URL(location.href);
-      inviteCode = u.searchParams.get('la');
+      inviteCode = u.searchParams.get('wave');
       if (inviteCode) {
-        u.searchParams.delete('la');
+        u.searchParams.delete('wave');
         history.replaceState(history.state, '', u.toString());
       }
     } catch {}

@@ -1,4 +1,4 @@
-// Listen Along relay server
+// Wavelength relay server
 // ---------------------------------------------------------------
 // A very small WebSocket relay. It knows nothing about YouTube; it just
 // keeps a list of rooms, who is in them, and the last known player state
@@ -255,7 +255,7 @@ const server = http.createServer((req, res) => {
   const active = [...rooms.values()].filter((r) => [...r.members.values()].some((m) => m.ws)).length;
   const people = [...rooms.values()].reduce((n, r) => n + [...r.members.values()].filter((m) => m.ws).length, 0);
   res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-  res.end(`Listen Along relay is running.\nActive rooms: ${active}\nPeople listening: ${people}\n`);
+  res.end(`Wavelength relay is running.\nActive rooms: ${active}\nPeople listening: ${people}\n`);
 });
 
 const wss = new WebSocketServer({ server, maxPayload: 16 * 1024 });
@@ -299,6 +299,6 @@ function log(...args) {
 }
 
 server.listen(PORT, () => {
-  log(`Listen Along relay listening on port ${PORT}`);
+  log(`Wavelength relay listening on port ${PORT}`);
   log(`Extension server URL: ws://localhost:${PORT}  (use wss:// when deployed)`);
 });

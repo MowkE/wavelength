@@ -1,4 +1,4 @@
-// Listen Along — tiny helper that runs in the page's own JS world (manifest "world": "MAIN")
+// Wavelength — tiny helper that runs in the page's own JS world (manifest "world": "MAIN")
 // so it can talk to YouTube's player API, which the isolated content script can't see.
 //
 //   • Publishes the *currently playing* song (works on Home/Explore/playlist pages where the

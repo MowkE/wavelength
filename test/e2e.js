@@ -1,4 +1,4 @@
-// End-to-end test: two Chromium profiles with the extension loaded, syncing on the real
+// Wavelength end-to-end test: two Chromium profiles with the extension loaded, syncing on the real
 // YouTube Music site through a local relay server.
 //
 //   cd test && npm install && npx playwright install chromium
@@ -209,7 +209,7 @@ const bgState = (X) => X.sw.evaluate(() => ({ room: S.room, status: S.status, me
     console.log('\n9. In-page pill shows member count on both');
     const pillA = await ytA.textContent('.la-pill').catch(() => null);
     const pillB = await ytB2.textContent('.la-pill').catch(() => null);
-    check(pillA && pillB && /2 listening/.test(pillA) && /2 listening/.test(pillB), `pills: "${pillA}" / "${pillB}"`);
+    check(pillA && pillB && /2 on your wavelength/.test(pillA) && /2 on your wavelength/.test(pillB), `pills: "${pillA}" / "${pillB}"`);
 
     console.log('\n10. Bob leaves → Alice sees 1 member');
     await popB.click('#leave');
@@ -219,14 +219,14 @@ const bgState = (X) => X.sw.evaluate(() => ({ room: S.room, status: S.status, me
     await wait(1000);
     check(await ytB2.locator('.la-pill').isHidden().catch(() => true), 'Bob\'s in-page pill disappeared after leaving');
 
-    console.log('\n11. Bob rejoins via invite link (music.youtube.com/?la=CODE)');
-    await ytB2.goto(`https://music.youtube.com/?la=${code.toLowerCase()}`, { waitUntil: 'domcontentloaded' });
+    console.log('\n11. Bob rejoins via invite link (music.youtube.com/?wave=CODE)');
+    await ytB2.goto(`https://music.youtube.com/?wave=${code.toLowerCase()}`, { waitUntil: 'domcontentloaded' });
     const rejoined = await until(async () => { const s = await bgState(B); return s.room === code && s.members === 2 ? s : null; }, 20000);
     check(!!rejoined, 'Bob is back in the room via the link');
     const curId2 = (await vid(ytA)).id;
     const followedAgain = await until(async () => { const s = await vid(ytB2); return s && s.id === curId2 ? s : null; }, 60000, 500);
     check(!!followedAgain, `Bob's tab jumped to the room's song (${curId2}) after joining by link`);
-    const laGone = await ytB2.evaluate(() => !location.search.includes('la=')).catch(() => false);
+    const laGone = await ytB2.evaluate(() => !location.search.includes('wave=')).catch(() => false);
     check(laGone, 'invite parameter was cleaned from the URL');
   } catch (e) {
     console.error('TEST ERROR', e); failed++;

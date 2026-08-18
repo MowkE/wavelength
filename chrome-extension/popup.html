@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Listen Along</title>
+  <title>Wavelength</title>
   <link rel="stylesheet" href="popup.css" />
 </head>
 <body>
   <header class="top">
     <div class="brand">
       <span class="logo">🎧</span>
-      <span class="name">Listen Along</span>
+      <span class="name">Wavelength</span>
     </div>
     <div class="status" id="status" title="Connection status">
       <span class="dot"></span><span class="label">Offline</span>
@@ -23,13 +23,13 @@
       <input id="name" maxlength="24" placeholder="What should friends call you?" autocomplete="off" />
     </label>
 
-    <button id="create" class="btn primary">Create a room</button>
+    <button id="create" class="btn primary">Start a wavelength</button>
 
-    <div class="or"><span>or join a friend</span></div>
+    <div class="or"><span>or tune in to a friend's</span></div>
 
     <div class="row">
-      <input id="code" class="code-input" maxlength="8" placeholder="ROOM CODE" autocomplete="off" spellcheck="false" />
-      <button id="join" class="btn">Join</button>
+      <input id="code" class="code-input" maxlength="8" placeholder="FREQUENCY" autocomplete="off" spellcheck="false" />
+      <button id="join" class="btn">Tune in</button>
     </div>
 
     <p id="lobby-error" class="error" hidden></p>
@@ -40,7 +40,7 @@
         <input id="server" placeholder="ws://localhost:8787" autocomplete="off" spellcheck="false" />
         <button id="save-server" class="btn small">Save</button>
       </div>
-      <p class="hint">Everyone in a room must use the same relay server. Run <code>npm start</code> in the
+      <p class="hint">Everyone on a wavelength must use the same relay server. Run <code>npm start</code> in the
         <code>server/</code> folder for local testing, or deploy it and use its <code>wss://</code> URL.</p>
     </details>
   </section>
@@ -48,10 +48,10 @@
   <!-- Room: in a room -->
   <section id="view-room" class="view" hidden>
     <div class="code-card">
-      <div class="code-label">Room code</div>
+      <div class="code-label">Frequency</div>
       <div class="code-row">
         <span id="room-code" class="room-code">------</span>
-        <button id="copy-code" class="btn small" title="Copy room code">Copy</button>
+        <button id="copy-code" class="btn small" title="Copy frequency">Copy</button>
       </div>
       <button id="copy-link" class="link-btn">Copy invite link</button>
     </div>
@@ -66,7 +66,7 @@
     </div>
 
     <div class="members-head">
-      <span>Listening</span><span id="member-count" class="count">0</span>
+      <span>On your wavelength</span><span id="member-count" class="count">0</span>
     </div>
     <ul id="members" class="members"></ul>
 
@@ -77,7 +77,7 @@
 
     <p id="room-error" class="error" hidden></p>
 
-    <button id="leave" class="btn danger">Leave room</button>
+    <button id="leave" class="btn danger">Tune out</button>
   </section>
 
   <footer class="foot">relay: <span id="server-label"></span></footer>
