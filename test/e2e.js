@@ -53,8 +53,9 @@ async function launch(profile) {
   const installLog = (w) => w.evaluate(() => { const o = wsSend; self.__sent = []; wsSend = (m) => { if (m.type === 'state') self.__sent.push({ at: new Date().toISOString().slice(11, 19), reason: m.reason, id: m.state.videoId, pos: +(m.state.position || 0).toFixed(1), playing: m.state.playing }); return o(m); }; }).catch(() => {});
   await installLog(sw);
   const X = { ctx, sw, id, dir, restarts: 0 };
-  // If Chrome ever restarts the service worker, keep pointing at the live one.
-  ctx.on('serviceworker', (w) => { X.sw = w; X.restarts++; installLog(w); });
+  // If Chrome ever restarts the extension's service worker, keep pointing at the live one.
+  // (YouTube Music registers its own service worker too — ignore that one.)
+  ctx.on('serviceworker', (w) => { if (w.url().startsWith(`chrome-extension://${id}/`)) { X.sw = w; X.restarts++; installLog(w); } });
   return X;
 }
 
