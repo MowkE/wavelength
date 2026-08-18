@@ -1,0 +1,16 @@
+{
+  "name": "listen-along-server",
+  "version": "1.0.0",
+  "description": "Tiny WebSocket relay for the Listen Along (YouTube Music) Chrome extension",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

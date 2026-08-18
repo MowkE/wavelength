@@ -1,0 +1,11 @@
+{
+  "name": "listen-along-e2e",
+  "private": true,
+  "description": "End-to-end test for the Listen Along extension (two browsers, real YouTube Music)",
+  "scripts": {
+    "test": "node e2e.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.61.0"
+  }
+}

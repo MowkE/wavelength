@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Listen Along</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo">🎧</span>
+      <span class="name">Listen Along</span>
+    </div>
+    <div class="status" id="status" title="Connection status">
+      <span class="dot"></span><span class="label">Offline</span>
+    </div>
+  </header>
+
+  <!-- Lobby: not in a room -->
+  <section id="view-lobby" class="view">
+    <label class="field">
+      <span>Your name</span>
+      <input id="name" maxlength="24" placeholder="What should friends call you?" autocomplete="off" />
+    </label>
+
+    <button id="create" class="btn primary">Create a room</button>
+
+    <div class="or"><span>or join a friend</span></div>
+
+    <div class="row">
+      <input id="code" class="code-input" maxlength="8" placeholder="ROOM CODE" autocomplete="off" spellcheck="false" />
+      <button id="join" class="btn">Join</button>
+    </div>
+
+    <p id="lobby-error" class="error" hidden></p>
+
+    <details class="settings" id="settings">
+      <summary>Server</summary>
+      <div class="row">
+        <input id="server" placeholder="ws://localhost:8787" autocomplete="off" spellcheck="false" />
+        <button id="save-server" class="btn small">Save</button>
+      </div>
+      <p class="hint">Everyone in a room must use the same relay server. Run <code>npm start</code> in the
+        <code>server/</code> folder for local testing, or deploy it and use its <code>wss://</code> URL.</p>
+    </details>
+  </section>
+
+  <!-- Room: in a room -->
+  <section id="view-room" class="view" hidden>
+    <div class="code-card">
+      <div class="code-label">Room code</div>
+      <div class="code-row">
+        <span id="room-code" class="room-code">------</span>
+        <button id="copy-code" class="btn small" title="Copy room code">Copy</button>
+      </div>
+      <button id="copy-link" class="link-btn">Copy invite link</button>
+    </div>
+
+    <div id="now-playing" class="now-playing" hidden>
+      <img id="np-art" alt="" />
+      <div class="np-text">
+        <div id="np-title" class="np-title">—</div>
+        <div id="np-artist" class="np-artist"></div>
+      </div>
+      <span id="np-state" class="np-state">⏸</span>
+    </div>
+
+    <div class="members-head">
+      <span>Listening</span><span id="member-count" class="count">0</span>
+    </div>
+    <ul id="members" class="members"></ul>
+
+    <p id="tab-warning" class="warning" hidden>
+      Open YouTube Music in a tab to start syncing.
+    </p>
+    <button id="open-ytm" class="btn">Open YouTube Music</button>
+
+    <p id="room-error" class="error" hidden></p>
+
+    <button id="leave" class="btn danger">Leave room</button>
+  </section>
+
+  <footer class="foot">relay: <span id="server-label"></span></footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

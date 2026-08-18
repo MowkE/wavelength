@@ -1,0 +1,4 @@
+node_modules/
+test/.profiles/
+.DS_Store
+listen-along-extension.zip
